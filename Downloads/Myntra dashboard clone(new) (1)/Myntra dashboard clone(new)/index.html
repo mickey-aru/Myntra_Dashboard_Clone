@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myntra Dashboard Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <a href="#" class="brand-logo">MYNTRA</a>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-category" data-category="men">Men</a></li>
+        <li><a href="#" class="nav-category" data-category="women">Women</a></li>
+        <li><a href="#" class="nav-category" data-category="kids">Kids</a></li>
+        <li><a href="#" class="nav-category" data-category="home-living">Home &amp; Living</a></li>
+        <li><a href="#" class="nav-category" data-category="beauty">Beauty</a></li>
+      </ul>
+    </div>
+    <div class="nav-center">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more" autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-icon-group">
+        <a href="#" class="nav-icon" id="profileBtn">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#" class="nav-icon" id="wishlistBtn">
+          <i class="fas fa-heart"></i>
+          <span>Wishlist</span>
+          <span class="badge" id="wishlistCount">0</span>
+        </a>
+        <a href="#" class="nav-icon" id="cartBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Bag</span>
+          <span class="badge" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offer Banner -->
+  <div class="offer-banner" id="offerBanner">
+    <p><strong>FLAT 50% OFF</strong> on top brands! Use code <span class="offer-code">MYNTRA50</span> &nbsp;|&nbsp; Free shipping on orders above ₹799</p>
+    <button class="banner-close" id="bannerClose">&times;</button>
+  </div>
+
+  <div class="main-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <ul>
+        <li class="active" data-section="dashboard">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </li>
+        <li data-section="orders">
+          <i class="fas fa-box"></i>
+          <span>Orders</span>
+        </li>
+        <li data-section="trending">
+          <i class="fas fa-fire"></i>
+          <span>Trending</span>
+        </li>
+        <li data-section="deals">
+          <i class="fas fa-tags"></i>
+          <span>Top Deals</span>
+        </li>
+        <li data-section="new-arrivals">
+          <i class="fas fa-star"></i>
+          <span>New Arrivals</span>
+        </li>
+        <li data-section="categories">
+          <i class="fas fa-th-list"></i>
+          <span>Categories</span>
+        </li>
+        <li data-section="brands">
+          <i class="fas fa-crown"></i>
+          <span>Top Brands</span>
+        </li>
+        <li data-section="wishlist-section">
+          <i class="fas fa-heart"></i>
+          <span>My Wishlist</span>
+        </li>
+        <li data-section="settings">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content" id="mainContent">
+
+      <!-- Stats Cards -->
+      <section class="stats-section" id="statsSection">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fff0f3;">
+            <i class="fas fa-shopping-bag" style="color: #ff3f6c;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>1,245</h3>
+            <p>Total Orders</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #f0f7ff;">
+            <i class="fas fa-rupee-sign" style="color: #2874f0;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>₹3,48,500</h3>
+            <p>Revenue</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #f0fff4;">
+            <i class="fas fa-users" style="color: #00c853;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>8,430</h3>
+            <p>Customers</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #fff8e1;">
+            <i class="fas fa-star" style="color: #ffa000;"></i>
+          </div>
+          <div class="stat-info">
+            <h3>4.6 / 5</h3>
+            <p>Avg Rating</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <section class="filter-bar">
+        <div class="filter-left">
+          <h2 class="section-title" id="sectionTitle">Featured Products</h2>
+          <span class="product-count" id="productCount"></span>
+        </div>
+        <div class="filter-right">
+          <div class="filter-group">
+            <label for="categoryFilter">Category:</label>
+            <select id="categoryFilter">
+              <option value="all">All</option>
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="kids">Kids</option>
+              <option value="home-living">Home & Living</option>
+              <option value="beauty">Beauty</option>
+              <option value="footwear">Footwear</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sortFilter">Sort by:</label>
+            <select id="sortFilter">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Best Rating</option>
+              <option value="discount">Best Discount</option>
+            </select>
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" aria-label="Grid view"><i class="fas fa-th"></i></button>
+            <button class="view-btn" data-view="list" aria-label="List view"><i class="fas fa-list"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section class="product-grid" id="productGrid">
+        <!-- Products injected via JS -->
+      </section>
+
+      <!-- Wishlist Section (hidden by default) -->
+      <section class="wishlist-section hidden" id="wishlistSection">
+        <h2 class="section-title">My Wishlist</h2>
+        <div class="wishlist-grid" id="wishlistGrid">
+          <div class="empty-state">
+            <i class="fas fa-heart-broken"></i>
+            <p>Your wishlist is empty</p>
+            <span>Browse products and add items you love!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Drawer -->
+      <div class="cart-overlay" id="cartOverlay"></div>
+      <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+          <h3><i class="fas fa-shopping-bag"></i> Shopping Bag</h3>
+          <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="empty-state">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Your bag is empty</p>
+            <span>Add items to get started!</span>
+          </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+          <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₹0</span>
+          </div>
+          <button class="checkout-btn">PLACE ORDER</button>
+        </div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="toast"></div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
